@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <p style="height: 100px; width: 100px; background-color: aqua; border: 5px solid rgb(0, 9, 128);"></p>
+  <button id="btn" onclick="toRadiusup()">Click</button>
+
+  <script>
+    let radius=0;
+    let click = document.getElementsByTagName("p") [0];
+    let btn = document.getElementById("btn");
+    function toRadiusup(){
+        radius = radius+10;
+        
+      if(radius<=100){
+        click.style.borderRadius=radius+"px"
+        btn.textContent =`Click ${radius}px`;
+      }
+      else{
+        click.style.borderRadius="0px"
+        radius=0;
+        btn.textContent ="Click";
+
+      }
+      console.log(radius);
+      
+    }
+      
+      </script>
+      <h3>ChangeBg:</h3>
+      <div style="margin-top: 5px;">
+        <button onclick="changeBg('red')" id="btn1">Red</button>
+        <button onclick="changeBg('blue')" id="btn2">Blue</button>
+        <button onclick="changeBg('green')" id="btn3">Green</button>
+        <button onclick="changeBg('white')" id="btn3">Refresh</button>
+
+        </div>
+        <script>
+
+           
+            let body=document.getElementsByTagName("body")[0];
+            function changeBg(color){
+                body.style.backgroundColor= color;
+
+            }
+
+        </script>
+            <h3>Student Details</h3>
+            <form style="width: 250px;" onsubmit="formSubmit(event)">
+                <label for="name">Name</label>
+                <input id="name" required type="text" placeholder="Enter the name">
+                <label for="email">Email</label>
+                <input id="email" required type="email" placeholder="Enter the Email">
+                <label>Department</label>
+                <select id="department">
+                    <option>--Select--</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Computer Application">Computer Application</option>
+                    <option value="Maths">Maths</option>
+                    
+                </select>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="display">
+
+            </div>
+            <script>
+
+                function formSubmit(event){
+                        event.preventDefault();
+                let name=document.getElementById("name");
+                let email=document.getElementById("email");
+                let department=document.getElementById("department");
+                let display=document.getElementById("display");
+
+                display.innerHTML =`
+                                <h2>Studend Detail</h2>
+                                <p>Name:${name.value}</p>
+                                <p>Email:${email.value}</p>
+                                <p>Department:${department.value}</p>`
+                            }
+            </script>
+        <form id="pform" style=" margin-top: 10px; display: inline-block;">
+                <label for="pname">Product Name</label>
+                <input id="pname" type="text" placeholder="Enter the name">
+                <label for="price">Price</label>
+               
+                <input id="price" type="number" placeholder="Enter the price">
+                <button type="submit">Add item</button>
+                 <p>--Double tap to delete card--</p>
+                <p id="tcard">Total Card :</p>
+                
+            </form>
+
+            <script>
+                let pform=document.getElementById("pform");
+                let cardno=0;
+                pform.addEventListener("submit",function(event){
+                    event.preventDefault();
+                    let pname=document.getElementById("pname");
+                    let price=document.getElementById("price");
+                    let card = document.createElement("button");
+                    let tcard=document.getElementById("tcard");
+                    cardno=cardno+1;
+                    card.innerHTML=`<h5>Card No:${cardno}</h5>
+                                    <p>Product Name:${pname.value}</p>
+                                      <p>Price:${price.value}rs</p>`
+                    card.style.border="2px solid blue"
+                    card.style.borderRadius="10px"
+                    card.style.backgroundColor="yellow"
+                    card.style.width="200px"
+                    card.style.margin="10px"
+                    card.style.padding="10px"
+                    card.style.display="block"
+                    document.body.appendChild(card);
+
+                    tcard.textContent=`Total Card=${cardno}`
+                     
+
+                    card.addEventListener("dblclick", function(){
+                      card.remove();
+                      cardno -=cardno;
+                       tcard.textContent=`Total Card :${cardno}`
+
+                    })
+
+                    card.addEventListener("mouseover",function(){
+                        card.style.backgroundColor="red"
+                    })
+
+                    card.addEventListener("mouseout", function(){
+                        card.style.backgroundColor = "yellow";
+                    });
+
+                    pform.reset();
+                 });
+
+            </script>
+
+    
+</body>
+</html>
