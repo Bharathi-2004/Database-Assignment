@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api Calling</title>
+             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body onload="">
+    <script>
+       // function promise(){
+      
+           
+//             fetch ("https://7mbm5127-9873.inc1.devtunnels.ms/api/v1/student/display")
+            
+//             .then((res)=>{
+//                 return res.json()
+//             })
+//             .then((data)=>{
+                
+//                 console.log(data);
+//             })
+//             .catch((error)=>{
+//                 console.error(error);
+              
+//             })
+//         }
+// promise()
+    //    async function display() {
+
+    //         try {
+
+    //         let response = await fetch("https://7mbm5127-9873.inc1.devtunnels.ms/api/v1/student/display");
+    //         let data=await response.json()
+    //             console.log(data);
+    //             for(datas of data){
+
+    //             let tabledata=document.getElementById("tabledata");
+    //             let row=`<tr>
+    //          <td>${datas.id}</td>
+    //          <td>${datas.name}</td>
+    //         <td>${datas.age}</td>
+    //         <td>${datas.clg}</td>
+    //          </tr>`;
+
+    //          tabledata.innerHTML+=row;
+    //             }
+    //         } catch (error) {
+    //             console.error(error)
+    //         }
+    //     } 
+        
+    //     display()
+
+       
+    
+    // </script>
+
+    // <!-- <table class="table border border-3 border-primary">
+    //     <thead>
+    //         <tr>
+    //             <th>Name</th>
+    //             <th>Regno</th>
+    //             <th>Age</th>
+    //             <th>Collage</th>
+    //         </tr>
+            
+    //     </thead>
+    //     <tbody id="tabledata"></tbody>
+
+    // </table> -->
+    <script>
+       async function display1(){
+
+            
+                try {
+                    
+
+                    let res = await fetch("https://7mbm5127-9873.inc1.devtunnels.ms/api/v2/Studentmark/alldisplaymark")
+                    let displayvalue=await res.json()
+                    
+                    console.log(displayvalue)
+                    
+                    for (displayvalues of displayvalue){
+                    let table1=document.getElementById("table1");
+                     let givedata=`<tr>
+                            <td>${displayvalues.reg}</d>
+                            <td>${displayvalues.subject}</d>
+                            <td>${displayvalues.mark}</d>
+                            <td>${displayvalues.grade}</d>
+                            <td>${displayvalues.result}</d>
+                            </tr>`
+                            table2.innerHTML+=givedata;
+                    }
+
+                    
+
+                    
+
+                    
+                   
+                } catch (error) {
+
+                    console.error(error);
+                    
+                }
+            }
+            
+    </script>
+
+    <table class="table border border-3 border-primary">
+        <thead>
+            <tr>
+                <th>Regno</th>
+                <th>Subject</th>
+                <th>Mark</th>
+                <th>Grade</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody id="table2">
+
+        </tbody>
+        <button onclick="display1()" class="m-2 btn btn-success">Display Table</button>
+    </table>
+
+    
+     <form id="getdata" style="width: 300px;" class="container p-3 border border-primary mt-2" onsubmit="store(event)" >
+        <p class="h4 text-center">user register</p>
+        <input class="form-control mt-2" type="number" placeholder="Enter your regno">
+        <input  class="form-control mt-2"  type="text" placeholder="Enter your subject">
+        <input class="form-control mt-2"  type="number" placeholder="Enter  your mark">
+        <input class="form-control mt-2" type="text" placeholder="Enter your Grade">
+        <input class="form-control mt-2" type="text" placeholder="Enter your pass">
+        <button type="submit" class="w-100 mt-2 btn btn-success">submit</button>
+        </form>
+
+    <script>
+
+        async function store(event){
+            event.preventDefault();
+            let formdata = document.getElementById("getdata");
+            // console.log(formdata.children[1].value);
+
+            let allvalue = {
+                    reg:formdata.children[1].value,
+                    subject:formdata.children[2].value,
+                    mark:formdata.children[3].value,
+                    grade:formdata.children[4].value,
+                    result:formdata.children[5].value,
+            }
+            try {
+                let response = await fetch("https://7mbm5127-9873.inc1.devtunnels.ms/api/v2/Studentmark/Addmark",
+                {
+                   method:"post",
+                   headers:{
+                    "content-type":"application/json"
+                   },
+                   body:JSON.stringify(allvalue)
+                }
+                );
+                console.log(response);
+
+                let alldatatext = await response.text();
+                console.log(alldatatext)
+
+            
+            } catch (error) {
+                console.log("api not connected")
+
+                console.error(error);
+                
+            }
+
+        }
+
+
+
+    </script>
+
+    
+</body>
+</html>
+
+
